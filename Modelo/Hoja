@@ -1,0 +1,115 @@
+
+
+public class Hoja{
+    private double[][] valores;
+    private boolean[][] ocupada;
+
+    void poner(int f, int c, double valor){
+        valores[f][c] = valor;
+        ocupada[f][c] = true;
+    }
+
+    void borrar(int f, int c){
+        ocupada[f][c] = false;
+    }
+
+    boolean estaOcupada(int f, int c){
+        return ocupada[f][c];
+    }
+
+    double getvalor(int f, int c){
+        return valores[f][c];
+    }
+
+    double sumaFila(int f){
+        double suma = 0;
+        for(int c = 0; c < valores[f].length; c++){
+            if(ocupada[f][c]){
+                suma += valores[f][c];
+            }
+        }
+        return suma;
+    }
+
+    double sumaColumna(int c){
+        double suma = 0;
+        for(int f = 0; f < valores.length; f++){
+            if(ocupada[f][c]){
+                suma += valores[f][c];
+            }
+        }
+        return suma;
+    }
+
+    double promedioFila(int f){
+        double suma = 0;
+        int contador = 0;
+        for(int c = 0; c < valores[f].length; c++){
+            if(ocupada[f][c]){
+                suma += valores[f][c];
+                contador++;
+            }
+        }
+        return (contador > 0) ? suma / contador : 0;
+    }
+
+    double promedioColumna(int c){
+        double suma = 0;
+        int contador = 0;
+        for(int f = 0; f < valores.length; f++){
+            if(ocupada[f][c]){
+                suma += valores[f][c];
+                contador++;
+            }
+        }
+        return (contador > 0) ? suma / contador : 0;
+    }
+
+    double maxColumna(int c){
+        double max = Double.NEGATIVE_INFINITY;
+        for(int f = 0; f < valores.length; f++){
+            if(ocupada[f][c] && valores[f][c] > max){
+                max = valores[f][c];
+            }
+        }
+        return (max != Double.NEGATIVE_INFINITY) ? max : 0;
+    }
+
+    double minColumna(int c){
+        double min = Double.POSITIVE_INFINITY;
+        for(int f = 0; f < valores.length; f++){
+            if(ocupada[f][c] && valores[f][c] < min){
+                min = valores[f][c];
+            }
+        }
+        return (min != Double.POSITIVE_INFINITY) ? min : 0;
+    }
+
+    void ordenarPorColumna(int c){
+        int n = valores.length;
+        for(int i = 0; i < n - 1; i++){
+            for(int j = 0; j < n - i - 1; j++){
+                if(ocupada[j][c] && ocupada[j + 1][c] && valores[j][c] > valores[j + 1][c]){
+                    double temp = valores[j][c];
+                    valores[j][c] = valores[j + 1][c];
+                    valores[j + 1][c] = temp;
+                }
+            }
+        }
+    }
+
+    int[][] buscar(double valor){
+        int[][] posiciones = new int[valores.length][2];
+        int contador = 0;
+        for(int f = 0; f < valores.length; f++){
+            for(int c = 0; c < valores[f].length; c++){
+                if(ocupada[f][c] && valores[f][c] == valor){
+                    posiciones[contador][0] = f;
+                    posiciones[contador][1] = c;
+                    contador++;
+                }
+            }
+        }
+        return Arrays.copyOf(posiciones, contador);
+    }
+}
